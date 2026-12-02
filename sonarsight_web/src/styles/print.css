@@ -1,0 +1,415 @@
+/* Screen: hide print surfaces until @media print */
+.printable-dossier,
+.print-executive-report { display: none; }
+
+/* —— Shared legacy helpers —— */
+.print-banner {
+  display: block;
+  width: 100%;
+  text-align: center;
+  border-bottom: 4px double #2F3C48;
+  padding: 8px 0 14px;
+}
+.print-banner .city-line {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #2F3C48;
+  font-weight: 600;
+}
+.print-banner .print-lgu {
+  margin: 6px 0 2px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: "Times New Roman", Times, serif;
+}
+.print-banner .print-office { margin: 0; font-size: 13px; font-weight: 600; }
+.print-banner .subtitle {
+  margin: 10px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.print-period { text-align: center; margin: 10px 0 14px; font-size: 12px; }
+.print-stats { display: flex; width: 100%; gap: 8px; margin-bottom: 14px; }
+.print-stats > div {
+  flex: 1;
+  border: 1px solid #D5DCE6;
+  padding: 8px;
+  text-align: center;
+  font-size: 11px;
+}
+.print-stats strong { display: block; font-size: 16px; }
+
+.print-priority-table,
+.print-dossier-table,
+.print-master-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+}
+.print-master-table th,
+.print-master-table td,
+.print-dossier-table th,
+.print-dossier-table td {
+  border: 1px solid #D5DCE6;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+.print-master-table th,
+.print-dossier-table th {
+  background: #F7F9FC;
+  color: #2F3C48;
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* —— PDAO Valenzuela monitoring report (government document layout) —— */
+#print-executive-report {
+  --rpt-ink: #111827;
+  --rpt-muted: #4B5563;
+  --rpt-navy: #0B2E6B;
+  --rpt-rule: #1F2937;
+  --rpt-head-fill: #DCE3EE;
+  color: var(--rpt-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.45;
+}
+
+.rpt-doc { width: 100%; box-sizing: border-box; }
+
+/* Letterhead */
+.rpt-letterhead {
+  display: grid;
+  grid-template-columns: 33mm 1fr 33mm;
+  align-items: center;
+  column-gap: 1mm;
+}
+.rpt-letterhead__logo { display: flex; align-items: center; justify-content: center; }
+.rpt-seal { width: 23mm; height: 23mm; max-width: none; object-fit: contain; }
+.rpt-pdao-logo { width: 33mm; height: auto; display: block; }
+.rpt-letterhead__text { text-align: center; white-space: nowrap; }
+.rpt-lh-republic { font-size: 10.5pt; }
+.rpt-lh-city {
+  margin-top: 1pt;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 13.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+.rpt-lh-office {
+  margin-top: 1pt;
+  font-size: 11pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rpt-navy);
+  letter-spacing: 0.02em;
+}
+.rpt-lh-address { font-size: 8.5pt; color: var(--rpt-muted); line-height: 1.35; }
+.rpt-lh-office + .rpt-lh-address { margin-top: 2pt; }
+
+.rpt-letterhead-rule {
+  margin: 3mm 0 0;
+  border-top: 2.25pt solid var(--rpt-navy);
+  border-bottom: 0.75pt solid var(--rpt-navy);
+  height: 1.5pt;
+}
+
+/* Title and memorandum header */
+.rpt-title-block { text-align: center; margin: 5mm 0 3.5mm; }
+.rpt-title {
+  margin: 0;
+  font-size: 15pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.rpt-subtitle { margin-top: 1pt; font-size: 11pt; }
+
+.rpt-memo { width: 100%; border-collapse: collapse; font-size: 11pt; }
+.rpt-memo th,
+.rpt-memo td { padding: 1.5pt 0; vertical-align: top; text-align: left; }
+.rpt-memo th {
+  width: 24mm;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.rpt-memo .rpt-memo__colon { width: 6mm; }
+.rpt-upper { text-transform: uppercase; }
+.rpt-memo-rule { margin: 3mm 0 5mm; border-top: 1pt solid var(--rpt-rule); }
+
+/* Sections and body copy */
+.rpt-section { margin: 0 0 5mm; }
+.rpt-h2 {
+  margin: 0 0 2.5mm;
+  font-size: 11.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rpt-navy);
+  letter-spacing: 0.02em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.rpt-h3 {
+  margin: 4mm 0 2mm;
+  font-size: 11pt;
+  font-weight: 700;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.rpt-p {
+  margin: 0 0 2.5mm;
+  text-align: justify;
+  text-indent: 12mm;
+  orphans: 3;
+  widows: 3;
+}
+
+.rpt-list { margin: 0 0 3mm; padding-left: 18mm; list-style: decimal; }
+.rpt-list li { margin-bottom: 1.5mm; text-align: justify; padding-left: 1mm; }
+
+/* Tables */
+.rpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+  margin: 0 0 3mm;
+}
+.rpt-table th,
+.rpt-table td {
+  border: 0.75pt solid #374151;
+  padding: 2.5pt 6pt;
+  line-height: 1.3;
+  text-align: left;
+  vertical-align: top;
+}
+.rpt-table thead th {
+  background: var(--rpt-head-fill);
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.rpt-table .rpt-num { text-align: center; white-space: nowrap; }
+.rpt-table--keyfigures .rpt-num { width: 40%; font-weight: 700; }
+.rpt-table--compact { width: 80%; margin-left: auto; margin-right: auto; }
+.rpt-table--compact td:first-child { width: 50%; }
+.rpt-total-row td {
+  font-weight: 700;
+  background: #F3F4F6;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.rpt-table .rpt-center { text-align: center; }
+
+/* Figures and captions */
+.rpt-figure {
+  margin: 2mm 0 3mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.rpt-chart { display: block; width: 100%; height: auto; }
+.rpt-caption { margin-top: 1.5mm; text-align: center; font-size: 10pt; }
+.rpt-caption--table { margin: 0 0 1.5mm; break-after: avoid; page-break-after: avoid; }
+.rpt-source {
+  margin-top: 0.5mm;
+  text-align: center;
+  font-size: 8pt;
+  font-style: italic;
+  color: var(--rpt-muted);
+}
+
+/* Privacy notice and signatories */
+.rpt-privacy {
+  margin: 2mm 0 5mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border: 0.75pt solid #6B7280;
+  padding: 2.5mm 3.5mm;
+  font-size: 9pt;
+  line-height: 1.4;
+  text-align: justify;
+}
+.rpt-signatories {
+  margin-top: 6mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16mm;
+}
+.rpt-signatory__label { margin-bottom: 12mm; font-size: 11pt; }
+.rpt-signatory__name {
+  width: 72mm;
+  border-bottom: 0.75pt solid var(--rpt-ink);
+  padding-bottom: 0.5mm;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+}
+.rpt-signatory__role { width: 72mm; font-size: 10pt; text-align: center; }
+.rpt-signatory__name + .rpt-signatory__role { margin-top: 1mm; }
+
+/* Annexes */
+.rpt-annex {
+  break-before: page;
+  page-break-before: always;
+}
+.rpt-annex__label {
+  text-align: right;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11pt;
+}
+.rpt-annex__title {
+  margin: 2mm 0 0;
+  text-align: center;
+  font-size: 12pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.rpt-annex__period { margin-bottom: 4mm; text-align: center; font-size: 10pt; }
+
+.rpt-table--register { font-size: 8.5pt; table-layout: fixed; }
+.rpt-table--register th,
+.rpt-table--register td { padding: 2.5pt 4pt; overflow-wrap: anywhere; }
+.rpt-table--register thead th { font-size: 8pt; }
+.rpt-cell-sub { display: block; color: var(--rpt-muted); font-size: 7.5pt; }
+.rpt-table--register .rpt-col-no { width: 9mm; white-space: nowrap; }
+.rpt-table--register .rpt-col-case,
+.rpt-table--register .rpt-col-id,
+.rpt-table--register .rpt-col-date { white-space: nowrap; overflow-wrap: normal; }
+.rpt-table--incidents .rpt-col-case { width: 34mm; }
+.rpt-table--incidents .rpt-col-date { width: 21mm; }
+.rpt-table--incidents .rpt-col-denom { width: 24mm; }
+.rpt-table--incidents .rpt-col-place { width: 29mm; }
+.rpt-table--incidents .rpt-col-status { width: 29mm; }
+.rpt-table--feedback .rpt-col-id { width: 23mm; }
+.rpt-table--feedback .rpt-col-date { width: 21mm; }
+.rpt-table--feedback .rpt-col-category { width: 19mm; }
+.rpt-table--feedback .rpt-col-sentiment { width: 17mm; }
+.rpt-table--feedback .rpt-col-vision { width: 21mm; }
+
+.rpt-keep {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 18mm 20mm 20mm;
+    @top-right {
+      content: "PDAO Valenzuela  |  SonarSight Monitoring Report";
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #4B5563;
+    }
+    @bottom-left {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #4B5563;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #4B5563;
+    }
+    @bottom-right {
+      content: "For Official Use Only";
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #4B5563;
+    }
+  }
+  @page :first {
+    @top-right { content: none; }
+  }
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  .app-shell { display: none !important; }
+
+  body * { visibility: hidden; }
+
+  #print-executive-report,
+  #print-executive-report *,
+  #printable-dossier,
+  #printable-dossier * {
+    visibility: visible;
+  }
+
+  #print-executive-report,
+  #printable-dossier {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    display: block !important;
+    background: #fff;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  #printable-dossier {
+    color: #1B2430;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  #print-executive-report .rpt-table thead { display: table-header-group; }
+  #print-executive-report .rpt-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .no-print, aside, nav, .session-timeout-overlay { display: none !important; }
+
+  .print-masterlist,
+  .print-transmittal {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    color: #1B2430;
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  .print-banner {
+    display: block !important;
+    width: 100% !important;
+    text-align: center;
+  }
+
+  .print-master-table,
+  .print-masterlist table,
+  table.print-meta {
+    width: 100% !important;
+    max-width: none !important;
+    table-layout: auto !important;
+  }
+}

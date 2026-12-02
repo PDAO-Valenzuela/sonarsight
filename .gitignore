@@ -1,0 +1,57 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.history/
+.vscode/
+.idea/
+*.iml
+
+# Flutter / Dart
+**/.dart_tool/
+**/.packages
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.metadata
+**/build/
+**/coverage/
+**/.pub-cache/
+**/.pub/
+**/pubspec.lock
+
+# Android / IntelliJ
+**/android/.gradle/
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+
+# iOS / macOS
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/macos/Flutter/ephemeral/
+
+# Windows/Linux generated
+**/linux/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+
+# Logs
+*.log
+
+# Secrets / local env (do not commit)
+.env
+.env.*
+!**/.env.example
+**/dart_defines.json
+!**/dart_defines.json.example
+
+node_modules/
+sonarsight_web/node_modules/
+sonarsight_web/dist/
+
+# Python
+**/__pycache__/
+*.pyc
+
+# Local LLM weights (too large for GitHub)
+*.gguf
+sonarsight_app/assets/models/*.gguf

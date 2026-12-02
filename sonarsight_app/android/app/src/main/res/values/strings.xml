@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SonarSight</string>
+    <!-- Shortcut labels used by Google Assistant / voice assistants.
+         "Sonar Site" is listed as an alternative pronunciation variant. -->
+    <string name="shortcut_short_label">SonarSight</string>
+    <string name="shortcut_long_label">Open SonarSight</string>
+    <string name="shortcut_long_label_alt">Open Sonar Site</string>
+</resources>
